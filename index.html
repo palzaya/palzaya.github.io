@@ -52,14 +52,17 @@ h1,h2,h3{font-family:"Noto Serif KR",serif;line-height:1.15;letter-spacing:-.02e
 </svg>
 
 <style>
-.hero{background:var(--sky1);color:#fff}
+.hero{background:linear-gradient(180deg,var(--sky1) 0%,var(--sky1) 18%,var(--sky2) 88%);color:#fff;overflow:hidden}
 .hero .ttl{max-width:1180px;margin:0 auto;padding-top:clamp(22px,4vw,44px)!important;padding-bottom:4px!important;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .hero h1{font-size:clamp(34px,7vw,56px);font-weight:900;letter-spacing:-.03em}
 .brand{display:flex;align-items:center;gap:clamp(12px,2vw,18px)}
 .logo{width:clamp(56px,9vw,76px);height:auto;flex:none;filter:drop-shadow(0 3px 0 rgba(0,0,0,.18));transform:rotate(-4deg)}
-.hero p{margin:6px 0 0;color:#cfe0ea;font-size:15px}
+.hero p{margin:6px 0 0;color:#cfe0ea;font-size:15px;text-shadow:0 1px 3px rgba(10,30,50,.6)}
+.hero h1{text-shadow:0 2px 6px rgba(10,30,50,.35)}
 .hero .yy{font:700 14px "Noto Sans KR",sans-serif;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:6px 14px;white-space:nowrap}
-.scene{display:block;width:100%;height:clamp(180px,33vw,440px)}
+.scene{display:block;width:100%;height:clamp(180px,35vw,600px);margin-top:-8px}
+.hero .ttl{position:relative;z-index:1}
+@media(min-width:1400px){.scene{height:calc(clamp(180px,35vw,600px) + 150px);margin-top:-150px}}
 .sun{animation:glow 5s ease-in-out infinite alternate}
 @keyframes glow{to{opacity:.55}}
 </style>
@@ -73,11 +76,11 @@ h1,h2,h3{font-family:"Noto Serif KR",serif;line-height:1.15;letter-spacing:-.02e
    <radialGradient id="halo"><stop offset="0" stop-color="#ffd27a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
    <pattern id="wv" width="56" height="26" patternUnits="userSpaceOnUse"><path d="M0 26A14 14 0 0 1 28 26 14 14 0 0 1 56 26" fill="none" stroke="#e9f1f7" stroke-width="2.6"/><path d="M-28 13A14 14 0 0 1 0 13 14 14 0 0 1 28 13 14 14 0 0 1 56 13 14 14 0 0 1 84 13" fill="none" stroke="#9cc2dd" stroke-width="2"/></pattern>
   </defs>
-  <rect width="1200" height="420" fill="url(#sky)"/>
-  <circle cx="330" cy="150" r="110" fill="url(#halo)" class="sun"/>
-  <circle cx="330" cy="150" r="48" fill="#d93a2c"/><path d="M296 130A44 44 0 0 1 350 112" stroke="#f07a5c" stroke-width="5" fill="none" stroke-linecap="round"/>
-  <circle cx="870" cy="150" r="46" fill="#f5f1e6"/><circle cx="884" cy="160" r="26" fill="#e6dfcd" opacity=".6"/><circle cx="854" cy="134" r="9" fill="#e6dfcd" opacity=".6"/>
-  <use href="#cloud" x="470" y="96" width="170" height="62" opacity=".9"/><use href="#cloud" x="640" y="150" width="130" height="48" opacity=".75"/><use href="#cloud" x="60" y="80" width="140" height="52" opacity=".7"/><use href="#cloud" x="1000" y="92" width="150" height="56" opacity=".7"/>
+  
+  <circle cx="330" cy="175" r="110" fill="url(#halo)" class="sun"/>
+  <circle cx="330" cy="175" r="48" fill="#d93a2c"/><path d="M296 155A44 44 0 0 1 350 137" stroke="#f07a5c" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <circle cx="870" cy="175" r="46" fill="#f5f1e6"/><circle cx="884" cy="185" r="26" fill="#e6dfcd" opacity=".6"/><circle cx="854" cy="159" r="9" fill="#e6dfcd" opacity=".6"/>
+  <use href="#cloud" x="470" y="120" width="170" height="62" opacity=".9"/><use href="#cloud" x="640" y="168" width="130" height="48" opacity=".75"/><use href="#cloud" x="60" y="110" width="140" height="52" opacity=".7"/><use href="#cloud" x="1000" y="118" width="150" height="56" opacity=".7"/>
   <path d="M0 330C80 300 140 240 260 250 360 260 420 220 520 230 640 240 700 210 800 230 900 250 980 230 1200 300V420H0Z" fill="url(#pk2)" opacity=".85"/>
   <path d="M0 345C50 335 150 205 200 205 250 205 270 275 300 275 330 275 350 165 400 165 450 165 470 255 500 255 530 255 550 105 600 105 650 105 670 255 700 255 730 255 750 165 800 165 850 165 870 275 900 275 930 275 950 205 1000 205 1050 205 1150 335 1200 345V420H0Z" fill="url(#pk)"/>
   <g fill="none" stroke="#7fc0a2" stroke-width="3" stroke-linecap="round" opacity=".8"><path d="M600 108C590 140 610 170 596 220"/><path d="M400 168C392 196 408 220 398 250"/><path d="M800 168C808 196 792 220 802 250"/><path d="M200 208C194 230 206 250 198 280"/><path d="M1000 208C1006 230 994 250 1002 280"/></g>
@@ -92,6 +95,11 @@ h1,h2,h3{font-family:"Noto Serif KR",serif;line-height:1.15;letter-spacing:-.02e
 <style>
 .wrap{max-width:1180px;margin:0 auto;display:grid;gap:24px}
 @media(min-width:900px){.wrap{grid-template-columns:330px minmax(0,1fr);align-items:start}.side{position:sticky;top:16px}}
+body.nores .main{display:none}
+body.nores .wrap{grid-template-columns:minmax(0,560px)!important;justify-content:center}
+body.nores .side{position:static}
+body.nores{padding-bottom:0!important}
+.intro{margin:-6px 0 0;font-size:14px;color:var(--mut);line-height:1.6}
 .fbar{background:var(--pan);border:1px solid var(--line);border-radius:20px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .fbar span{display:block;font-size:13px;color:var(--mut)}
 .fbar b{font-size:15px}
@@ -102,9 +110,15 @@ h1,h2,h3{font-family:"Noto Serif KR",serif;line-height:1.15;letter-spacing:-.02e
 .fld{display:grid;gap:6px}
 .ymd{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:8px}
 .conv{font-size:13px;color:var(--mut);margin:2px 0 0;min-height:1em}
-.adv{border-top:1px solid var(--line);padding-top:4px}
-.adv summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500;font-size:15px}
-.adv[open]{display:grid;gap:12px}
+.adv{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:0 14px}
+.adv summary{list-style:none;cursor:pointer;min-height:56px;display:flex;align-items:center;gap:10px;padding:8px 26px 8px 0;position:relative}
+.adv summary::-webkit-details-marker{display:none}
+.adv summary .ic{width:22px;height:22px;color:var(--sky2);flex:none}
+.adv summary::after{content:'';position:absolute;right:4px;top:50%;width:9px;height:9px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+.adv[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.advt{display:grid;line-height:1.35}.advt b{font-size:15px}.advt small{font-size:13px;color:var(--mut)}
+.adv summary:focus-visible{outline:3px solid color-mix(in srgb,var(--red) 55%,transparent);outline-offset:2px;border-radius:8px}
+.adv[open]{display:grid;gap:12px;padding-bottom:14px}
 .row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:10px}
 @media(max-width:340px){.row{grid-template-columns:1fr}}
 .fld>span{font-size:14px;font-weight:500}
@@ -128,9 +142,10 @@ input:focus-visible,button:focus-visible,label.chk:focus-within{outline:3px soli
 <div class="side"><div class="fbar" id="fbar" hidden><div><span>입력한 생일</span><b id="fbt"></b></div><button type="button" class="copy" id="fedit">입력 수정하기</button></div>
 <form class="form" id="f" novalidate>
   <h2><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#d93a2c"/><path d="M11 1A10 10 0 0 1 11 21 5 5 0 0 1 11 11 5 5 0 0 0 11 1Z" fill="#173a5e"/></svg>태어난 날 입력</h2>
+  <p class="intro">생일을 넣으면 성격, 오늘의 운세, 올해와 신년운세, 궁합까지 쉽게 풀어 줄게요.</p>
   <label class="fld"><span>이름 (선택)</span><input type="text" id="nm" maxlength="12" placeholder="홍길동" autocomplete="off"></label>
   <div class="fld"><span>성별</span>
-    <div class="seg"><input type="radio" name="g" id="gf" value="f" checked><label for="gf">여성</label><input type="radio" name="g" id="gm" value="m"><label for="gm">남성</label></div>
+    <div class="seg"><input type="radio" name="g" id="gm" value="m" checked><label for="gm">남성</label><input type="radio" name="g" id="gf" value="f"><label for="gf">여성</label></div>
   </div>
   <div class="fld"><span>생년월일</span>
     <div class="seg"><input type="radio" name="cal" id="cs" value="s" checked><label for="cs">양력</label><input type="radio" name="cal" id="cl" value="l"><label for="cl">음력</label></div>
@@ -142,7 +157,7 @@ input:focus-visible,button:focus-visible,label.chk:focus-within{outline:3px soli
   <label class="chk"><input type="checkbox" id="unk">태어난 시간을 몰라요</label>
   <label class="fld"><span>지금 하는 일 (선택)</span><select id="job"><option value="">선택 안 함</option><option value="0">회사원</option><option value="1">공무원·공공기관</option><option value="2">자영업·사업</option><option value="3">프리랜서·크리에이터</option><option value="4">전문직 (의료·법률 등)</option><option value="5">교육·연구</option><option value="6">서비스·영업</option><option value="7">학생·취업 준비</option><option value="8">주부·쉬는 중</option></select></label>
   <label class="fld"><span>가장 궁금한 것 (선택)</span><select id="topic"><option value="">선택 안 함</option><option value="love">연애·결혼</option><option value="money">돈·재물</option><option value="work">일·직업</option><option value="health">건강</option></select></label>
-  <details class="adv"><summary>세부 설정</summary>
+  <details class="adv"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.4-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.7a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.4L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.4 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.7h4l.4-2.7a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.4ZM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z" transform="translate(-1 0)"/></svg><span class="advt"><b>세부 설정</b><small>해외 출생 · 자정 무렵 출생 · 시간 보정</small></span></summary>
    <label class="fld"><span>태어난 곳</span><select id="place"></select></label>
    <label class="chk" id="dstw" hidden><input type="checkbox" id="dst">태어날 때 서머타임 기간이었어요</label>
    <label class="fld"><span>밤 11시~자정에 태어났다면</span><select id="ja"><option value="0">다음 날로 계산 (기본)</option><option value="1">그날로 계산 (야자시)</option></select></label>
@@ -410,7 +425,7 @@ html{scroll-padding-top:64px;scroll-behavior:smooth}
 .tabs button[aria-selected=true]{color:var(--red);font-weight:700}
 .tabs button:focus-visible{outline:3px solid color-mix(in srgb,var(--red) 55%,transparent);outline-offset:-3px}
 @media(min-width:900px){.tabs{position:sticky;top:0;border:1px solid var(--line);border-radius:16px;padding:4px}.tabs button{display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;min-height:46px}.tabs button[aria-selected=true]{background:color-mix(in srgb,var(--red) 10%,var(--bg))}}
-@media(max-width:899px){.tabs{position:fixed;left:0;right:0;bottom:0;border-top:1px solid var(--line);padding:4px 8px calc(4px + env(safe-area-inset-bottom,0px));border-radius:0}body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}body:not([data-tab=home]) .side{display:none}}
+@media(max-width:899px){.tabs{position:fixed;left:0;right:0;bottom:0;border-top:1px solid var(--line);padding:4px 8px calc(4px + env(safe-area-inset-bottom,0px));border-radius:0}body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}body[data-tab]:not([data-tab=home]):not(.nores) .side{display:none}}
 .tab{display:grid;gap:20px}
 .go3{display:grid;gap:10px}
 @media(min-width:700px){.go3{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -1054,10 +1069,10 @@ function fill(o){
 function solarOf(o){if(o.cal==='l'){const r=lunar2solar(o.by,o.bm,o.bd,o.leap);return r}const ok=new Date(Date.UTC(o.by,o.bm-1,o.bd)).getUTCDate()===o.bd;return ok?{y:o.by,m:o.bm,d:o.bd}:null}
 const fold=o=>{const ap=+o.bt.slice(0,2)<12?'오전':'오후';$('fbt').textContent=`${o.cal==='l'?'음력 ':''}${o.by}년 ${o.leap?'윤':''}${o.bm}월 ${o.bd}일${o.unk||!o.bt?'':' '+ap+' '+((+o.bt.slice(0,2))%12||12)+'시'+(+o.bt.slice(3)?' '+(+o.bt.slice(3))+'분':'')} · ${o.g==='m'?'남성':'여성'}${o.nm?' · '+o.nm:''}`;$('fbar').hidden=false;f.hidden=true};
 $('fedit').addEventListener('click',()=>{$('fbar').hidden=true;f.hidden=false;$('nm').focus()});
-$('clr').addEventListener('click',()=>{try{localStorage.removeItem('saju-input');localStorage.removeItem('saju-partner')}catch(_){};$('clr').textContent='지웠어요';fill(sample);go(sample,true)});
+$('clr').addEventListener('click',()=>{try{localStorage.removeItem('saju-input');localStorage.removeItem('saju-partner')}catch(_){};$('clr').textContent='지웠어요';fill(sample);$('fbar').hidden=true;f.hidden=false;document.body.classList.add('nores');$('res').innerHTML='';window.scrollTo({top:0})});
 function go(o,isSample){const r=solarOf(o);if(!r){$('err').textContent='없는 날짜예요. 음력은 작은달이면 29일까지 있어요.';return false}
  if(r.y<1900||r.y>2099){$('err').textContent='1900~2099년 사이로 입력해 주세요.';return false}
- run({...o,sy:r.y,sm:r.m,sd:r.d},isSample);if(typeof showTab==='function')showTab(curT);return true}
+ run({...o,sy:r.y,sm:r.m,sd:r.d},false);document.body.classList.remove('nores');if(typeof showTab==='function')showTab(curT);return true}
 f.addEventListener('submit',e=>{e.preventDefault();const o=read();$('err').textContent='';
  if(!o.unk&&!o.bt){$('err').textContent='태어난 시간을 입력하거나 "시간을 몰라요"를 선택해 주세요.';return}
  if(!go(o,false))return;fold(o);if(location.hash)history.replaceState(null,'',location.pathname+location.search);showTab('home');
@@ -1068,13 +1083,12 @@ const TABS=['home','about','fortune','compat'];let curT='home';
 function showTab(t,scroll){if(!TABS.includes(t))t='home';curT=t;document.querySelectorAll('#res .tab').forEach(d=>{d.hidden=d.dataset.t!==t});document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
  document.body.dataset.tab=t;if(scroll){const y=document.querySelector('.main').getBoundingClientRect().top+window.scrollY-8;if(window.scrollY>y||window.innerWidth<900)window.scrollTo({top:Math.max(0,y),behavior:'smooth'})}}
 document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>{if(location.hash!=='#'+b.dataset.t)history.pushState(null,'','#'+b.dataset.t);showTab(b.dataset.t,true)}));
-window.addEventListener('hashchange',()=>showTab(location.hash.slice(1),true));window.addEventListener('popstate',()=>showTab(location.hash.slice(1)||'home',true));
+window.addEventListener('hashchange',()=>{if(!document.body.classList.contains('nores'))showTab(location.hash.slice(1),true)});window.addEventListener('popstate',()=>showTab(location.hash.slice(1)||'home',true));
 document.getElementById('res').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){history.pushState(null,'','#'+b.dataset.go);showTab(b.dataset.go,true)}});
 let saved=null;try{saved=JSON.parse(localStorage.getItem('saju-input'))}catch(_){}
-const sample={job:'',nm:'',g:'f',cal:'s',by:1990,bm:5,bd:15,bt:'14:30',unk:false,cor:true,ja:'0',place:0,topic:''};
-let start=saved||sample;try{start=fill(start)}catch(_){start=fill(sample);saved=null}
-if(go(start,!saved)&&saved)fold(start);
-showTab(location.hash.slice(1)||'home');
+const sample={job:'',nm:'',g:'m',cal:'s',by:1990,bm:1,bd:1,bt:'',unk:false,cor:true,ja:'0',place:0,topic:''};
+try{fill(saved||sample)}catch(_){fill(sample)}
+document.body.classList.add('nores');
 }
 </script>
 </body>
